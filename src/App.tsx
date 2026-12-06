@@ -523,6 +523,7 @@ export default function App() {
             <PortfolioView
               mortgages={mortgages}
               activeId={activeMortgage?.id ?? ''}
+              onActivate={(id) => setActiveId(id)}
               onSelect={selectAndOpenOverview}
               onCreateNew={handleCreateNew}
               onRename={handleRename}

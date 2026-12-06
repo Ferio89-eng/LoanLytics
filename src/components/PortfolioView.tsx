@@ -24,6 +24,7 @@ import {
 interface PortfolioViewProps {
   mortgages: MortgageInput[];
   activeId: string;
+  onActivate: (id: string) => void;
   onSelect: (id: string) => void;
   onCreateNew: () => void;
   onRename: (id: string, newName: string) => void;
@@ -36,6 +37,7 @@ interface PortfolioViewProps {
 export const PortfolioView: React.FC<PortfolioViewProps> = ({
   mortgages,
   activeId,
+  onActivate,
   onSelect,
   onCreateNew,
   onRename,
@@ -261,7 +263,8 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({
               return (
                 <div
                   key={m.id}
-                  className={`p-5 rounded-xl border transition-colors flex flex-col justify-between gap-4 ${
+                  onClick={() => onActivate(m.id)}
+                  className={`p-5 rounded-xl border transition-colors flex flex-col justify-between gap-4 cursor-pointer ${
                     isActive
                       ? 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-500/60 dark:border-emerald-500/50'
                       : 'bg-white dark:bg-slate-900/70 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
